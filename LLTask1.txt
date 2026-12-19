@@ -1,0 +1,273 @@
+#include <iostream>
+using namespace std;
+
+class Node{
+
+    public:
+    int data;
+    Node *next;
+
+    Node(int data){
+
+        this->data=data;
+        this->next=NULL;
+
+    }
+
+};
+
+void insertAthead(Node* &head,int data,Node* &tail){
+
+    if(head==NULL){
+
+        Node *node1=new Node(data);
+        head=node1;
+        tail=node1;
+    }
+    else{
+
+        Node *temp=new Node(data);
+        temp->next=head;
+        head=temp;
+    }
+}
+
+void insertAtTail(Node *&head,Node *&tail,int data){
+
+    if(tail==NULL){
+
+        Node *temp=new Node(data);
+        head=temp;
+        tail=temp;
+    }
+
+    else {
+
+        Node *temp=new Node(data);
+        tail->next=temp;
+        tail=temp;
+    }
+
+}
+
+void insertAtPos(int pos,Node *&head,Node* &tail,int data){
+
+    if(pos<=0){
+
+        cout<<"Invalid position"<<endl;
+        return;
+    }
+    if(pos==1){
+        insertAthead(head,data,tail);
+        return;
+    }
+
+    int count=1;
+    Node *temp=head;
+
+    while(count<(pos-1)){
+
+        temp=temp->next;
+        count++;
+    }
+
+    if(temp->next==NULL){
+
+        insertAtTail(head,tail,data);
+        return;
+    }
+
+    Node *newNode=new Node(data);
+    newNode->next=temp->next;
+    temp->next=newNode;
+
+}
+
+void print(Node* &head){
+
+  //  cout<<"called"<<endl;
+
+    Node *temp=head;
+
+    while(temp!=NULL){
+
+        cout<<temp->data<<" ";
+        temp=temp->next;
+    }
+    cout<<endl;
+}
+int len(Node* &head){
+
+    Node *temp=head;
+    int count=0;
+
+    if(head==NULL){
+
+      //  cout<<"Length is 0"<<endl;
+        return 0;
+    }
+
+    while(temp!=NULL){
+
+        count++;
+        temp=temp->next;
+    }
+
+    return count;
+
+
+}
+
+int getValue(int pos,Node *&head){
+
+    int count=1;
+    Node *temp=head;
+
+    while(count<pos){
+
+        temp=temp->next;
+        count++;
+    }
+
+    return temp->data;
+
+} 
+void deleteNode(int pos,Node* &head,Node* &tail){
+
+    if(pos<=0){
+
+        return;
+    }
+    if(pos==1){
+
+        Node *temp=head;
+        head=temp->next;
+        temp->next=NULL;
+        delete temp;
+        return;
+      
+    }
+    if(head==tail){
+
+        Node *temp1=head;
+        Node *temp2=tail;
+        head=NULL;
+        tail=NULL;
+        delete temp1;
+        delete temp2;
+        return;
+
+    }
+
+    Node *curr=head;
+    Node *prev=NULL;
+    int count=1;
+
+    while(count<pos){
+
+        prev=curr;
+        curr=curr->next;
+        count++;
+    }
+
+    if(curr->next==NULL){
+
+        prev->next=NULL;
+        tail=prev;
+        delete curr;
+        return;
+    }
+
+    prev->next=curr->next;
+    curr->next=NULL;
+    delete curr;
+
+}
+void binarySearch(Node *&head,int target){
+
+    int first=1;
+    int last=(len(head));
+
+    int mid;
+
+    while(first<=last){
+
+        mid=(first +last)/2;
+
+        if(getValue(mid,head)==target){
+
+            cout<<"Value foud at position "<<mid<<endl;
+            return;
+        }
+        else if(getValue(mid,head)<target){
+
+            first=mid+1;
+        }
+        else {
+
+            last=mid-1;
+        }
+
+    }
+
+    cout<<"Value doesnnt exist on ur linked list "<<endl;
+
+
+}
+
+void bubbleSort(Node *&head){
+
+    for(int i=1;i<len(head);i++){
+
+        Node *curr=head;
+        Node *nextNode=curr->next;
+
+        for(int j=1;j<len(head);j++){
+
+            if(curr->data>nextNode->data){
+
+                int temp=curr->data;
+                curr->data=nextNode->data;
+                nextNode->data=temp;
+            }
+
+            curr=nextNode;
+            nextNode=nextNode->next;
+        }
+    }
+}
+
+int main(){
+
+    cout<<endl;
+
+    Node *head=NULL;
+    Node *tail=NULL;
+
+    insertAtPos(1,head,tail,50);
+    insertAtPos(2,head,tail,40);
+    insertAtPos(3,head,tail,30);
+    insertAtPos(4,head,tail,20);
+    insertAtPos(5,head,tail,10);
+
+    cout<<"Vaues of list without sorting :";
+    print(head);
+    cout<<endl;
+
+    cout<<"Value of list after sorting=";
+
+    bubbleSort(head);
+    print(head);
+    cout<<endl;
+    cout<<"head and tail"<<" "<<head->data<<" "<<tail->data<<endl;
+    binarySearch(head,40);
+    deleteNode(3,head,tail);
+    print(head);
+    cout<<"head and tail"<<" "<<head->data<<" "<<tail->data<<endl;
+    binarySearch(head,40);
+    insertAtPos(2,head,tail,15);
+    print(head);
+   
+
+
+}
