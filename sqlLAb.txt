@@ -1,0 +1,70 @@
+--lab 1
+1.
+select ename,deptno from emp;
+2.
+select distinct job from emp where deptno=30;
+3.--wrong ques..
+4.
+select ename,empno from emp where comm is not null and comm<>'0';
+5.
+select ename ,deptno from emp where ename like '%A%';
+
+
+
+--lab 2
+1.
+select ename ,sal from emp where sal>2850;
+2.
+select ename,deptno from emp where empno=7566;
+3.
+select ename,job,hiredate  from emp where to_date(hiredate) between to_date('20-FEB-1981','dd-mon-yyyy') and to_date('01-MAY-1981','dd-mon-yyyy')
+ order by hiredate ;
+4.
+select ename,deptno from emp where deptno IN(10,30) order by ename;
+5.
+select ename Employee ,sal as "Monthly salary"from emp where sal>1500 and deptno IN(10,30) ;
+6.
+select ename,hiredate from emp where to_char(hiredate,'yyyy')='1982';
+7.
+select ename,job from emp where mgr is null;
+8.
+select ename,sal,comm from emp where comm is not null and comm<>'0'
+order by sal desc,comm desc;
+
+
+--lab3
+
+1.
+select sysdate as "Date" from dual;
+2.
+select empno,ename,sal,round(sal+(sal*0.15)) as "New Salary" from emp;
+3.
+select empno,ename,sal,round(sal+(sal*0.15)) as "New Salary",round(sal+(sal*0.15))-sal as Increase from emp;
+4.
+select ename,hiredate,next_day(add_months(hiredate,6),'Monday') as Review from emp;
+5.
+select ename,round(months_between (sysdate,hiredate)) MONTHS_WORKED from emp
+order by round(months_between (sysdate,hiredate)) desc ;
+6.
+select ename ||' earns ' || sal ||' monthly but wants '||sal*3 as "Dream salaries" from emp;
+7.
+select initcap(lower(ename)) as "Names start with J,A or M",length(ename)length from emp where ename like 'J%' or ename like 'A%' or ename like 'M%';
+8.
+select ename ,nvl(to_char(comm),'No commission') COMM from emp;
+
+
+
+--lab4
+
+
+1.
+select avg(sal),max(sal),min(sal) from emp;
+2.
+select deptno,avg(sal),max(sal),min(sal) from emp group by deptno;
+3.
+select job ,avg(sal),max(sal),min(sal) from emp group by job;
+4.
+select min(sal) from emp where job='MANAGER';--out of syllabus
+6.
+select job,max(sal+nvl(comm,0)) from emp group by job order by max(sal+nvl(comm,0)) ;  --out of syllabus
+7.--out of syllabus

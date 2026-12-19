@@ -1,0 +1,25 @@
+select * from emp where ename='SCOTT';
+select * from dept where dname='Accounts';
+
+select * from emp e,dept d where e.deptno=d.deptno and e.job='SALESMAN' and d.loc <> 'DALLAS' ;
+select e.job, d.dname,d.deptno,d.loc from emp e ,dept d where e.deptno=d.deptno and e.job='MANAGER' ;
+select * from emp e,dept d where e.deptno=d.deptno and d.loc='DALLAS';
+select e.ename,e.deptno,nvl(to_char(d.deptno),'no employees'),nvl(d.dname,'no employees') from emp e ,dept d where e.deptno=d.deptno(+) ;
+select d.deptno,d.dname,d.loc ,nvl(e.ename,'no employee') from dept d,emp e where d.deptno=e.deptno(+) ;
+
+select * from emp e ,dept d where e.deptno=d.deptno (+)
+union 
+select * from emp e ,dept d where e.deptno(+)=d.deptno;
+select e.ename,e.job,e.deptno,d.deptno ,d.dname from emp e,dept d where e.deptno=d.deptno and d.deptno=(select deptno from emp where ename='SCOTT') ;
+select * from emp e1,emp e2 
+select *from emp where sal =3000;
+select e1.ename ||' joined on  '||e1.hiredate||' and his manager ' ||e2.ename||' joined on '||e2.hiredate  from emp e1,emp e2 where e1.mgr=e2.empno(+) and e1.hiredate<e2.hiredate;
+select e1.ename ||' earns ' || e1.sal ||' and his manager '|| e2.ename ||' earns '|| e2.sal from emp e1 ,emp e2 where e1.mgr=e2.empno and e1.sal>e2.sal;
+select e1.ename,e1.sal ,' earns same as ',e2.ename,e2.sal from emp e1,emp e2 where e1.sal=e2.sal and e1.empno<> e2.empno;
+select ename,sal from emp where sal=(select sal from emp where ename ='SCOTT') and ename <> 'SCOTT';
+select e1.ename ,e1.hiredate ,e2.ename,e2.hiredate from emp e1 ,emp e2 where e1.mgr=e2.empno;
+
+delete from dept
+where deptno IN( select d.deptno from dept d ,emp e where d.deptno<> e.deptno);
+
+select d.* from emp e ,dept d where e.deptno=d.deptno and e.mgr=(select empno from emp where ename='CLARK');
